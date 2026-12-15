@@ -1,0 +1,206 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap");
+
+:root {
+  --bg-paper: #f6f3ec;
+  --bg-surface: #fdfcf9;
+  --bg-muted: #ede8dd;
+  --bg-active: #e8f0eb;
+  --border-hairline: rgba(26, 25, 22, 0.1);
+  --border-strong: rgba(26, 25, 22, 0.2);
+
+  --ink-primary: #1a1916;
+  --ink-secondary: #57544c;
+  --ink-muted: #848075;
+
+  --accent: #164e38;
+  --accent-hover: #103b2a;
+  --accent-tint: rgba(22, 78, 56, 0.08);
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-paper);
+  color: var(--ink-primary);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: "Instrument Serif", Georgia, serif;
+}
+
+.font-mono-num {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Focus ring for keyboard navigation */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Quiet custom scrollbar */
+.custom-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(26, 25, 22, 0.18);
+  border-radius: 9999px;
+}
+
+/* Subtle one-shot page entrance */
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.enter-fade {
+  animation: fadeRise 320ms var(--ease-out) both;
+}
+
+/* Moment 1: Photographic Aisle Card */
+.aisle-card {
+  position: relative;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 14px;
+  padding: 6px;
+  text-align: left;
+  transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
+}
+
+.aisle-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 6px 18px -12px rgba(26, 25, 22, 0.25);
+}
+
+.aisle-card[aria-pressed="true"],
+.aisle-card.is-active {
+  background-color: var(--bg-active);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.aisle-card img {
+  transition: transform 280ms var(--ease-out);
+}
+
+.aisle-card:hover img {
+  transform: scale(1.03);
+}
+
+/* Product Card */
+.product-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 16px;
+  transition: border-color 160ms var(--ease-out), box-shadow 180ms var(--ease-out);
+}
+
+.product-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 10px 26px -18px rgba(26, 25, 22, 0.28);
+}
+
+.product-card img {
+  transition: transform 320ms var(--ease-out);
+}
+
+.product-card:hover img {
+  transform: scale(1.025);
+}
+
+/* Orders Ledger Row */
+.order-row {
+  cursor: pointer;
+  border-left: 3px solid transparent;
+  transition: background-color 140ms var(--ease-out), border-color 140ms var(--ease-out);
+}
+
+.order-row:hover {
+  background-color: rgba(237, 232, 221, 0.45);
+}
+
+.order-row.is-selected {
+  background-color: var(--bg-active);
+  border-left-color: var(--accent);
+}
+
+/* Moment 2: Dispatch Slip (Receipt Paper Styling) */
+.dispatch-slip {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 16px;
+  box-shadow: 0 12px 32px -24px rgba(26, 25, 22, 0.24);
+}
+
+.slip-divider {
+  border-top: 1px dashed rgba(26, 25, 22, 0.18);
+}
+
+/* Order status badges (toned down to fit the warm ledger palette) */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  white-space: nowrap;
+}
+
+.status-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: currentColor;
+}
+
+.status-pending {
+  background-color: #f8eed8;
+  color: #85520c;
+}
+
+.status-confirmed {
+  background-color: #e2eef4;
+  color: #15516d;
+}
+
+.status-out_for_delivery {
+  background-color: #f8e6d8;
+  color: #8c3f12;
+}
+
+.status-delivered {
+  background-color: #e1efe7;
+  color: #164e38;
+}
+
+.status-cancelled {
+  background-color: #f6e2e2;
+  color: #8c2626;
+}
